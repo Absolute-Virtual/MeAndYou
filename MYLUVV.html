@@ -50,13 +50,80 @@
       }
     }
 
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.16); }
+      32% { transform: scale(1.02); }
+      48% { transform: scale(1.14); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes musicSlideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(120%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Vine & Blossom Animations */
+    @keyframes drawVine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes bloomFlower {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-25deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.12) rotate(5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* Flying Hearts Background Animation inside the OURS Showcase Container */
+    @keyframes flyHeartUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-op, 0.45);
+      }
+      50% {
+        transform: translateY(-320px) translateX(var(--sway, 18px)) scale(1) rotate(12deg);
+      }
+      85% {
+        opacity: var(--max-op, 0.45);
+      }
+      100% {
+        transform: translateY(-680px) translateX(calc(var(--sway, 18px) * -0.7)) scale(0.85) rotate(-10deg);
+        opacity: 0;
+      }
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       padding-top: 105px;
-      padding-bottom: 80px;
+      padding-bottom: 110px;
       margin: 0;
       min-height: 100vh;
       background: linear-gradient(15deg, #619DC6, #A6C8E2, #9FA0FF, #23d5ab);
@@ -64,6 +131,7 @@
       animation: gradientMove 15s ease infinite;
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       color: #2D2638;
+      overflow-x: hidden;
     }
 
     header {
@@ -73,6 +141,7 @@
       height: 76px;
       width: 100%;
       top: 0;
+      left: 0;
       z-index: 100;
       transition: 0.4s;
       display: flex;
@@ -83,9 +152,67 @@
       animation: headerPopOut 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
       opacity: 0;
       will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    /* Animated Vine of Roses & Lilies in Header */
+    .header-vine {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 340px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header-vine.left {
+      left: 0;
+    }
+
+    .header-vine.right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .vine-stem {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.65);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawVine 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+    }
+
+    .vine-tendril {
+      fill: none;
+      stroke: rgba(255, 244, 222, 0.55);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawVine 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+    }
+
+    .vine-leaf {
+      fill: rgba(182, 242, 218, 0.72);
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: bloomFlower 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 1.3s) forwards;
+    }
+
+    .vine-flower {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: bloomFlower 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 1.6s) forwards;
+      filter: drop-shadow(0 2px 6px rgba(74, 59, 92, 0.25));
     }
 
     header h1 {
+      position: relative;
+      z-index: 2;
       font-family: 'dargirl', sans-serif;
       color: white;
       margin: 0;
@@ -116,7 +243,7 @@
       transition: gap 0.4s ease;
       filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
     }
-    
+
     .falling-text span {
       display: inline-block;
       opacity: 0;
@@ -126,31 +253,109 @@
       transition: color 0.3s ease;
     }
 
+    /* --- UNIFIED "OURS" SHOWCASE CONTAINER WITH FLYING HEARTS --- */
+    .ours-showcase-container {
+  position: relative;
+  z-index: 45; /* Keeps expanded cards above .bg-dim-overlay (z-index: 40) */
+  max-width: 1020px;
+  margin: 14px auto 0 auto;
+  padding: 36px 28px 46px 28px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 20px 60px rgba(74, 59, 92, 0.16),
+    inset 0 0 34px rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.ours-showcase-container:has(.memory-stack.expanded) .memory-stack:not(.expanded),
+.ours-showcase-container:has(.memory-stack.expanded) .love-banner {
+  opacity: 0.25;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+    /* Corner Botanical Flourishes inside Showcase Container */
+    .corner-florals {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.78;
+    }
+
+    .corner-florals.top-left {
+      top: -6px;
+      left: -6px;
+    }
+
+    .corner-florals.bottom-right {
+      bottom: -6px;
+      right: -6px;
+      transform: rotate(180deg);
+    }
+
+    /* Flying Hearts Layer behind OURS + Cards */
+    .flying-hearts-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .flying-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 10px rgba(255, 96, 130, 0.35);
+      user-select: none;
+      animation: flyHeartUp var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform, opacity;
+    }
+
     .love-banner {
+      position: relative;
+      z-index: 2;
       text-align: center;
       font-family: 'dargirl', sans-serif;
       color: white;
-      font-size: 44px;
-      letter-spacing: 3px;
-      margin: 12px 0 36px 0;
-      text-shadow: 0 4px 16px rgba(74, 59, 92, 0.22);
+      font-size: 46px;
+      letter-spacing: 4px;
+      margin: 4px 0 34px 0;
+      text-shadow: 0 4px 18px rgba(74, 59, 92, 0.25);
     }
 
-    /* Clean 2-Column Balanced Grid */
+    .love-banner::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 3px;
+      margin: 10px auto 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    }
+
+    /* Mobile Center Heart Overlay (Hidden on Desktop) */
+    .mobile-heart-screen {
+      display: none;
+    }
+
+    /* Clean 2-Column Balanced Grid inside Showcase Container */
     .memories-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px;
-      max-width: 960px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 0 24px;
       align-items: start;
-    }
-
-    @media (max-width: 760px) {
-      .memories-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     /* --- STACK CONTAINER STYLES --- */
@@ -161,42 +366,32 @@
       gap: 20px;
     }
 
-    /* For text stacks (Poems, Letters, Notes): Expand full width horizontally */
-    .memory-stack.expanded:not(.photos-stack) {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 20px;
-      z-index: 50;
-    }
+    /* Desktop: Expand horizontally in-place at the top row without dropping under other cards */
+    @media (min-width: 761px) {
+      .memory-stack.expanded {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 20px;
+        z-index: 50;
+      }
 
-    .memory-stack.expanded:not(.photos-stack) .memory-card {
-      flex: 1 1 calc(50% - 10px);
-      min-width: 300px;
-      animation: popCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+      /* Poems, Letters, Notes: 2 cards per horizontal row */
+      .memory-stack.expanded:not(.photos-stack) .memory-card {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 300px;
+        animation: popCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
 
-    /* For Photos Stack: Keeps latest photo fixed in place, older photos expand HORIZONTALLY to the side */
-    .memory-stack.photos-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      position: relative;
-    }
-
-    .memory-stack.photos-stack.expanded {
-      grid-column: 1 / -1; /* Spans full width so it doesn't push down other rows */
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 20px;
-      z-index: 50;
-    }
-
-    .memory-stack.photos-stack.expanded .memory-card {
-      flex: 1 1 calc(33.333% - 14px);
-      min-width: 260px;
-      animation: popCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      /* Photos: 3 Polaroids per horizontal row, wrapping cleanly to the next row */
+      .memory-stack.photos-stack.expanded .memory-card {
+        flex: 1 1 calc(33.333% - 14px);
+        min-width: 250px;
+        animation: popCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
     }
 
     /* Subtle layered card edges underneath collapsed stacks */
@@ -231,13 +426,13 @@
     /* Base Card Style (Clean Frosted Glass) */
     .memory-card {
       position: relative;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-radius: 20px;
       padding: 26px 28px;
       box-shadow: 0 10px 30px rgba(31, 38, 135, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       transition: transform 0.28s ease, box-shadow 0.28s ease;
       color: #2D2638;
     }
@@ -464,6 +659,125 @@
       margin: 0;
     }
 
+    /* --- FIXED FLOATING SONG PLAYER (Pops out smoothly from right edge in 1s) --- */
+    .music-player-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: 0 12px 32px rgba(74, 59, 92, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: musicSlideInRight 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .music-disc {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #619DC6, #B26CFF, #FF6082);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(178, 108, 255, 0.35);
+    }
+
+    .music-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-eq span {
+      width: 3px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .music-player-box.is-playing .music-eq span:nth-child(1) {
+      animation: eqBounce 0.6s ease-in-out infinite;
+    }
+    .music-player-box.is-playing .music-eq span:nth-child(2) {
+      animation: eqBounce 0.6s ease-in-out 0.2s infinite;
+    }
+    .music-player-box.is-playing .music-eq span:nth-child(3) {
+      animation: eqBounce 0.6s ease-in-out 0.4s infinite;
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 108px;
+      max-width: 140px;
+    }
+
+    .music-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #3D2E4F;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-artist {
+      font-size: 11px;
+      color: #6B5B7B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .music-btn {
+      background: rgba(178, 108, 255, 0.12);
+      border: 1px solid rgba(178, 108, 255, 0.28);
+      color: #5E4B73;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .music-btn:hover {
+      background: rgba(178, 108, 255, 0.25);
+      transform: scale(1.06);
+    }
+
+    .music-btn.play-pause-btn {
+      background: linear-gradient(45deg, #B26CFF, #FF6082);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(255, 96, 130, 0.35);
+    }
+
     /* --- DIM BACKGROUND OVERLAY FOR STACKS --- */
     .bg-dim-overlay {
       position: fixed;
@@ -560,6 +874,139 @@
     .lightbox-close:hover {
       transform: scale(1.1);
     }
+
+    /* --- MOBILE COMPATIBILITY & CENTER HEART REVEAL --- */
+    @media (max-width: 760px) {
+      body {
+        padding-top: 86px;
+        padding-bottom: 96px;
+      }
+
+      header {
+        height: 66px;
+      }
+
+      .header-vine {
+        width: 130px;
+        opacity: 0.72;
+      }
+
+      header h1 {
+        font-size: 22px;
+      }
+
+      /* Hide main content on mobile until heart is tapped */
+      body:not(.memories-unlocked) main {
+        display: none;
+      }
+
+      /* Show centered heart button on mobile before unlocking */
+      body:not(.memories-unlocked) .mobile-heart-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 180px);
+        padding: 24px;
+        text-align: center;
+      }
+
+      .heart-button {
+        background: rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 16px 40px rgba(255, 96, 130, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.5);
+        animation: heartBeat 1.8s ease-in-out infinite;
+        transition: transform 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .heart-button:active {
+        transform: scale(0.92);
+      }
+
+      .heart-svg {
+        width: 78px;
+        height: 78px;
+        fill: url(#heartGrad);
+        filter: drop-shadow(0 6px 14px rgba(255, 96, 130, 0.45));
+      }
+
+      .heart-prompt {
+        margin-top: 20px;
+        font-family: 'dargirl', sans-serif;
+        font-size: 28px;
+        color: #ffffff;
+        letter-spacing: 1.5px;
+        text-shadow: 0 4px 14px rgba(74, 59, 92, 0.28);
+      }
+
+      .heart-subprompt {
+        margin-top: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.18);
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      /* Unlocked mobile layout */
+      body.memories-unlocked main {
+        display: block;
+        padding: 0 12px;
+        animation: popCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .ours-showcase-container {
+        padding: 26px 14px 32px 14px;
+        border-radius: 26px;
+      }
+
+      .corner-florals {
+        width: 90px;
+        height: 90px;
+      }
+
+      .love-banner {
+        font-size: 34px;
+        margin: 6px 0 24px 0;
+      }
+
+      .memories-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .memory-card {
+        padding: 22px 20px;
+      }
+
+      .polaroid-wrapper img {
+        height: 220px;
+      }
+
+      .music-player-box {
+        bottom: 14px;
+        right: 14px;
+        padding: 8px 12px;
+        gap: 9px;
+      }
+
+      .music-info {
+        min-width: 90px;
+        max-width: 112px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -567,6 +1014,46 @@
   <div class="bg-dim-overlay" id="bgDim"></div>
 
   <header>
+    <!-- Left Stretching Vine of Roses & Lilies -->
+    <svg class="header-vine left" viewBox="0 0 340 76" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <path class="vine-stem" d="M-10,58 C50,18 110,68 175,32 C225,6 270,56 325,36" />
+      <path class="vine-tendril" d="M95,44 C120,16 145,12 162,22" />
+      <path class="vine-tendril" d="M215,30 C240,62 268,64 290,52" />
+
+      <!-- Leaves -->
+      <path class="vine-leaf" style="--delay: 1.1s" d="M55,38 C64,22 80,22 82,36 C68,42 59,42 55,38 Z" />
+      <path class="vine-leaf" style="--delay: 1.35s" d="M138,44 C148,58 164,56 164,42 C152,38 143,40 138,44 Z" />
+      <path class="vine-leaf" style="--delay: 1.6s" d="M242,32 C252,16 268,18 268,32 C256,36 247,36 242,32 Z" />
+
+      <!-- Rose 1 (Soft Pink) -->
+      <g class="vine-flower" style="--delay: 1.45s" transform="translate(88, 34)">
+        <circle r="11" fill="#FF6082" opacity="0.88" />
+        <path d="M-6,-2 C-6,-8 6,-8 6,-2 C6,5 -6,5 -6,-2 Z" fill="#FF9EB5" />
+        <path d="M-3,-1 C-3,-4 3,-4 3,-1 C3,3 -3,3 -3,-1 Z" fill="#FFF4DE" />
+      </g>
+
+      <!-- Lily 1 (Cream & Lavender Star Petals) -->
+      <g class="vine-flower" style="--delay: 1.75s" transform="translate(176, 32)">
+        <ellipse rx="13" ry="4" transform="rotate(0)" fill="#FFF4DE" />
+        <ellipse rx="13" ry="4" transform="rotate(60)" fill="#FFCED8" />
+        <ellipse rx="13" ry="4" transform="rotate(120)" fill="#FFF4DE" />
+        <circle r="3.2" fill="#B26CFF" />
+      </g>
+
+      <!-- Rose 2 (Lavender-Pink) -->
+      <g class="vine-flower" style="--delay: 2.05s" transform="translate(274, 42)">
+        <circle r="10" fill="#B26CFF" opacity="0.85" />
+        <path d="M-5,-2 C-5,-7 5,-7 5,-2 C5,4 -5,4 -5,-2 Z" fill="#FFCED8" />
+        <circle r="2.2" fill="#FFF4DE" />
+      </g>
+
+      <!-- Lily Bud Tip -->
+      <g class="vine-flower" style="--delay: 2.25s" transform="translate(324, 36)">
+        <ellipse rx="8" ry="3.2" transform="rotate(-18)" fill="#FFF4DE" />
+        <ellipse rx="7" ry="2.8" transform="rotate(15)" fill="#FF9EB5" />
+      </g>
+    </svg>
+
     <h1 class="falling-text">
       <span style="--i: 1">M</span>
       <span style="--i: 2">Y</span>
@@ -588,23 +1075,128 @@
       <span style="--i: 18" class="yu">Y</span>
       <span style="--i: 19" class="yu">U</span>
     </h1>
+
+    <!-- Right Mirrored Stretching Vine of Roses & Lilies -->
+    <svg class="header-vine right" viewBox="0 0 340 76" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <path class="vine-stem" d="M-10,58 C50,18 110,68 175,32 C225,6 270,56 325,36" />
+      <path class="vine-tendril" d="M95,44 C120,16 145,12 162,22" />
+      <path class="vine-tendril" d="M215,30 C240,62 268,64 290,52" />
+
+      <path class="vine-leaf" style="--delay: 1.1s" d="M55,38 C64,22 80,22 82,36 C68,42 59,42 55,38 Z" />
+      <path class="vine-leaf" style="--delay: 1.35s" d="M138,44 C148,58 164,56 164,42 C152,38 143,40 138,44 Z" />
+      <path class="vine-leaf" style="--delay: 1.6s" d="M242,32 C252,16 268,18 268,32 C256,36 247,36 242,32 Z" />
+
+      <g class="vine-flower" style="--delay: 1.45s" transform="translate(88, 34)">
+        <circle r="11" fill="#FF6082" opacity="0.88" />
+        <path d="M-6,-2 C-6,-8 6,-8 6,-2 C6,5 -6,5 -6,-2 Z" fill="#FF9EB5" />
+        <path d="M-3,-1 C-3,-4 3,-4 3,-1 C3,3 -3,3 -3,-1 Z" fill="#FFF4DE" />
+      </g>
+
+      <g class="vine-flower" style="--delay: 1.75s" transform="translate(176, 32)">
+        <ellipse rx="13" ry="4" transform="rotate(0)" fill="#FFF4DE" />
+        <ellipse rx="13" ry="4" transform="rotate(60)" fill="#FFCED8" />
+        <ellipse rx="13" ry="4" transform="rotate(120)" fill="#FFF4DE" />
+        <circle r="3.2" fill="#B26CFF" />
+      </g>
+
+      <g class="vine-flower" style="--delay: 2.05s" transform="translate(274, 42)">
+        <circle r="10" fill="#B26CFF" opacity="0.85" />
+        <path d="M-5,-2 C-5,-7 5,-7 5,-2 C5,4 -5,4 -5,-2 Z" fill="#FFCED8" />
+        <circle r="2.2" fill="#FFF4DE" />
+      </g>
+
+      <g class="vine-flower" style="--delay: 2.25s" transform="translate(324, 36)">
+        <ellipse rx="8" ry="3.2" transform="rotate(-18)" fill="#FFF4DE" />
+        <ellipse rx="7" ry="2.8" transform="rotate(15)" fill="#FF9EB5" />
+      </g>
+    </svg>
   </header>
 
+  <!-- Fixed Background Song Container (Pops out from right edge in 1s) -->
+  <aside class="music-player-box" id="musicPlayerBox" aria-label="Background music player">
+    <div class="music-disc" aria-hidden="true">
+      <div class="music-eq">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <div class="music-info">
+      <span class="music-title" id="songTitle">Night Changes</span>
+      <span class="music-artist" id="songArtist">One Direction</span>
+    </div>
+    <div class="music-controls">
+      <button type="button" class="music-btn" id="prevSongBtn" aria-label="Previous song" title="Previous song">&#9664;&#9664;</button>
+      <button type="button" class="music-btn play-pause-btn" id="playPauseBtn" aria-label="Play or pause song" title="Play">&#9654;</button>
+      <button type="button" class="music-btn" id="nextSongBtn" aria-label="Next song" title="Next song">&#9654;&#9654;</button>
+    </div>
+    <audio id="bgAudio" preload="metadata"></audio>
+  </aside>
+
+  <!-- Mobile Center Heart Screen -->
+  <section class="mobile-heart-screen" id="mobileHeartScreen" aria-label="Open memories">
+    <button type="button" class="heart-button" id="openHeartBtn" aria-label="Tap heart to open all photos and poems">
+      <svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF6082" />
+            <stop offset="55%" stop-color="#FF3B6B" />
+            <stop offset="100%" stop-color="#B26CFF" />
+          </linearGradient>
+        </defs>
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+    <div class="heart-prompt">Tap the heart</div>
+    <div class="heart-subprompt">to see all our photos &amp; poems</div>
+  </section>
+
   <main>
-    <h1 class="love-banner">OURS</h1>
+    <!-- Single Unified Showcase Container for OURS + Poems + Photos + Flying Hearts Background -->
+    <section class="ours-showcase-container" aria-label="Our memories showcase">
+      
+      <!-- Flying Hearts Background Layer -->
+      <div class="flying-hearts-bg" id="flyingHeartsBg" aria-hidden="true"></div>
 
-    <div class="memories-grid">
+      <!-- Subtle Corner Botanical Accents -->
+      <svg class="corner-florals top-left" viewBox="0 0 130 130" aria-hidden="true">
+        <path d="M8,115 C14,65 55,22 115,10" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="38" cy="54" r="11" fill="#FF6082" opacity="0.7" />
+        <circle cx="38" cy="54" r="5" fill="#FFF4DE" opacity="0.85" />
+        <g transform="translate(68, 28)">
+          <ellipse rx="12" ry="3.8" transform="rotate(15)" fill="#FFF4DE" opacity="0.85" />
+          <ellipse rx="12" ry="3.8" transform="rotate(75)" fill="#FFCED8" opacity="0.85" />
+          <ellipse rx="12" ry="3.8" transform="rotate(135)" fill="#FFF4DE" opacity="0.85" />
+          <circle r="3" fill="#B26CFF" />
+        </g>
+      </svg>
 
-      <!-- 1. POEMS STACK -->
-      <div class="memory-stack" id="stack-poems">
-        <div class="memory-card poem-card">
-          <div class="card-header-row">
-            <span class="card-tag">Poem</span>
-            <span class="stack-badge"></span>
-          </div>
-          <h2>Forever&amp;</h2>
-          <div class="poem-body">
-            <p>On the way back home, 
+      <svg class="corner-florals bottom-right" viewBox="0 0 130 130" aria-hidden="true">
+        <path d="M8,115 C14,65 55,22 115,10" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="38" cy="54" r="11" fill="#FF6082" opacity="0.7" />
+        <circle cx="38" cy="54" r="5" fill="#FFF4DE" opacity="0.85" />
+        <g transform="translate(68, 28)">
+          <ellipse rx="12" ry="3.8" transform="rotate(15)" fill="#FFF4DE" opacity="0.85" />
+          <ellipse rx="12" ry="3.8" transform="rotate(75)" fill="#FFCED8" opacity="0.85" />
+          <ellipse rx="12" ry="3.8" transform="rotate(135)" fill="#FFF4DE" opacity="0.85" />
+          <circle r="3" fill="#B26CFF" />
+        </g>
+      </svg>
+
+      <h1 class="love-banner">OURS</h1>
+
+      <div class="memories-grid">
+
+        <!-- 1. POEMS STACK (Expands horizontally in-place on desktop) -->
+        <div class="memory-stack" id="stack-poems">
+          <div class="memory-card poem-card">
+            <div class="card-header-row">
+              <span class="card-tag">Poem</span>
+              <span class="stack-badge"></span>
+            </div>
+            <h2>Forever&amp;</h2>
+            <div class="poem-body">
+              <p>On the way back home, 
 You hold my hand 
 We kiss at every stop
 On our lips it lands
@@ -661,17 +1253,17 @@ That id find love
 Id find love 
 I’d find the one 
 And it’s you. I’ll want forever</p>
+            </div>
+            <button type="button" class="read-more-btn">Read full poem</button>
           </div>
-          <button type="button" class="read-more-btn">Read full poem</button>
-        </div>
 
-        <div class="memory-card poem-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Poem</span>
-          </div>
-          <h2>Love</h2>
-          <div class="poem-body">
-            <p>Certainty
+          <div class="memory-card poem-card">
+            <div class="card-header-row">
+              <span class="card-tag">Previous Poem</span>
+            </div>
+            <h2>Love</h2>
+            <div class="poem-body">
+              <p>Certainty
 Is what I see
 When I look at you and I
 To the future in our eyes
@@ -700,121 +1292,78 @@ Everytime I wish to see the blue
 You show me the heart that makes me bloom
 On my life I believe that we won
 Uniform as our trust makes us one</p>
+            </div>
+            <button type="button" class="read-more-btn">Read full poem</button>
           </div>
-          <button type="button" class="read-more-btn">Read full poem</button>
         </div>
+
+        <!-- 2. PICTURES STACK (Expands horizontally in-place on desktop) -->
+        <div class="memory-stack photos-stack" id="stack-photos">
+          
+          <!-- 1st Photo (Most Recent) -->
+          <div class="memory-card picture-card">
+            <div class="card-header-row">
+              <span class="card-tag">Photos</span>
+              <span class="stack-badge"></span>
+            </div>
+            <div class="polaroid-wrapper" data-caption="Second Photobooth &lt;3">
+              <img src="SECBOOTH.jpg" alt="Second Photobooth">
+              <p class="picture-caption">Second Photobooth &lt;3</p>
+            </div>
+          </div>
+
+          <!-- 2nd Photo -->
+          <div class="memory-card picture-card">
+            <div class="card-header-row">
+              <span class="card-tag">Previous Photos</span>
+            </div>
+            <div class="polaroid-wrapper" data-caption="Newest Date">
+              <img src="NEWDATE.jpg" alt="Newest Date">
+              <p class="picture-caption">Newest Date</p>
+            </div>
+          </div>
+
+          <!-- 3rd Photo -->
+          <div class="memory-card picture-card">
+            <div class="card-header-row">
+              <span class="card-tag">Previous Photos</span>
+            </div>
+            <div class="polaroid-wrapper" data-caption="First Photobooth">
+              <img src="FIRBOOTH.jpg" alt="First Photobooth">
+              <p class="picture-caption">First Photobooth</p>
+            </div>
+          </div>
+
+          <!-- 4th Photo -->
+          <div class="memory-card picture-card">
+            <div class="card-header-row">
+              <span class="card-tag">Previous Photos</span>
+            </div>
+            <div class="polaroid-wrapper" data-caption="First Date">
+              <img src="FIRDATE.jpg" alt="First Date">
+              <p class="picture-caption">First Date</p>
+            </div>
+          </div>
+
+          <!-- 5th Photo -->
+          <div class="memory-card picture-card">
+            <div class="card-header-row">
+              <span class="card-tag">Previous Photos</span>
+            </div>
+            <div class="polaroid-wrapper" data-caption="Where it all started">
+              <img src="START.jpg" alt="Where it all started">
+              <p class="picture-caption">Where it all started</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. LETTERS STACK -->
+
+        <!-- 4. NOTES STACK -->
+
       </div>
-
-      <!-- 2. PICTURES STACK (Latest stays fixed in place, older expand horizontally) -->
-      <div class="memory-stack photos-stack" id="stack-photos">
-        
-        <!-- 1st Photo (Most Recent - Stays in its grid slot) -->
-        <div class="memory-card picture-card">
-          <div class="card-header-row">
-            <span class="card-tag">Photos</span>
-            <span class="stack-badge"></span>
-          </div>
-          <div class="polaroid-wrapper" data-caption="Second Photobooth &lt;3">
-            <img src="SECBOOTH.jpg" alt="Second Photobooth">
-            <p class="picture-caption">Second Photobooth &lt;3</p>
-          </div>
-        </div>
-
-        <!-- 2nd Photo -->
-        <div class="memory-card picture-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Photos</span>
-          </div>
-          <div class="polaroid-wrapper" data-caption="Newest Date">
-            <img src="NEWDATE.jpg" alt="Newest Date">
-            <p class="picture-caption">Newest Date</p>
-          </div>
-        </div>
-
-        <!-- 3rd Photo -->
-        <div class="memory-card picture-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Photos</span>
-          </div>
-          <div class="polaroid-wrapper" data-caption="First Photobooth">
-            <img src="FIRBOOTH.jpg" alt="First Photobooth">
-            <p class="picture-caption">First Photobooth</p>
-          </div>
-        </div>
-
-        <!-- 4th Photo -->
-        <div class="memory-card picture-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Photos</span>
-          </div>
-          <div class="polaroid-wrapper" data-caption="First Date">
-            <img src="FIRDATE.jpg" alt="First Date">
-            <p class="picture-caption">First Date</p>
-          </div>
-        </div>
-
-        <!-- 5th Photo -->
-        <div class="memory-card picture-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Photos</span>
-          </div>
-          <div class="polaroid-wrapper" data-caption="Where it all started">
-            <img src="START.jpg" alt="Where it all started">
-            <p class="picture-caption">Where it all started</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 3. LETTERS STACK -->
-
-      <!-- 4. NOTES STACK -->
-      <div class="memory-stack" id="stack-notes">
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Quick Note</span>
-            <span class="stack-badge"></span>
-          </div>
-          <p>First sex tape / First shower - Nov Seventh</p>
-        </div>
-
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Note</span>
-          </div>
-          <p>First Sex - Oct Twenty</p>
-        </div>
-
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Note</span>
-          </div>
-          <p>First Love Letter (Ring) - Sep Thirty</p>
-        </div>
-
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Note</span>
-          </div>
-          <p>First Cream Puff - Sep Seventeen</p>
-        </div>
-
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Note</span>
-          </div>
-          <p>First Kiss - July Twenty Seven</p>
-        </div>
-
-        <div class="memory-card note-card">
-          <div class="card-header-row">
-            <span class="card-tag">Previous Note</span>
-          </div>
-          <p>Relationship Status - July Twenty Three</p>
-        </div>
-      </div>
-
-    </div>
+    </section>
   </main>
 
   <!-- LIGHTBOX ZOOM MODAL CONTAINER -->
@@ -828,8 +1377,133 @@ Uniform as our trust makes us one</p>
 
   <script>
     const bgDim = document.getElementById('bgDim');
+    const openHeartBtn = document.getElementById('openHeartBtn');
 
-    // Handle stack expanding/collapsing horizontally with background dimming
+    // --- GENERATE GENTLE FLYING HEARTS INSIDE THE "OURS" SHOWCASE CONTAINER ---
+    const flyingHeartsBg = document.getElementById('flyingHeartsBg');
+    if (flyingHeartsBg) {
+      const heartGlyphs = ['♥', '♡', '❤'];
+      const heartColors = [
+        'rgba(255, 255, 255, 0.75)',
+        'rgba(255, 206, 216, 0.85)',
+        'rgba(255, 244, 222, 0.8)'
+      ];
+
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'flying-heart';
+        heart.textContent = heartGlyphs[i % heartGlyphs.length];
+        heart.style.left = `${(i * 5.6 + (i % 3) * 2) % 96 + 2}%`;
+        heart.style.fontSize = `${14 + (i % 4) * 6}px`;
+        heart.style.color = heartColors[i % heartColors.length];
+        heart.style.setProperty('--dur', `${8 + (i % 5) * 2.2}s`);
+        heart.style.setProperty('--delay', `${-(i * 1.1)}s`);
+        heart.style.setProperty('--sway', `${(i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 8)}px`);
+        heart.style.setProperty('--max-op', `${0.32 + (i % 3) * 0.12}`);
+        flyingHeartsBg.appendChild(heart);
+      }
+    }
+
+    // --- BACKGROUND MUSIC PLAYER ("Night Changes" + "Misteryoso") ---
+    const playlist = [
+      {
+        title: 'Night Changes',
+        artist: 'One Direction',
+        src: 'night-changes.mp3'
+      },
+      {
+        title: 'Misteryoso',
+        artist: 'Cup of Joe',
+        src: 'misteryoso.mp3'
+      }
+    ];
+
+    let currentSongIndex = 0;
+    const bgAudio = document.getElementById('bgAudio');
+    const musicPlayerBox = document.getElementById('musicPlayerBox');
+    const songTitleEl = document.getElementById('songTitle');
+    const songArtistEl = document.getElementById('songArtist');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevSongBtn = document.getElementById('prevSongBtn');
+    const nextSongBtn = document.getElementById('nextSongBtn');
+
+    function loadSong(index, autoPlay = false) {
+      currentSongIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentSongIndex];
+      songTitleEl.textContent = track.title;
+      songArtistEl.textContent = track.artist;
+      bgAudio.src = track.src;
+
+      if (autoPlay) {
+        playAudio();
+      }
+    }
+
+    function playAudio() {
+      bgAudio.play().then(() => {
+        musicPlayerBox.classList.add('is-playing');
+        playPauseBtn.innerHTML = '&#9646;&#9646;';
+        playPauseBtn.title = 'Stop / Pause';
+      }).catch(() => {
+        musicPlayerBox.classList.remove('is-playing');
+        playPauseBtn.innerHTML = '&#9654;';
+      });
+    }
+
+    function stopAudio() {
+      bgAudio.pause();
+      musicPlayerBox.classList.remove('is-playing');
+      playPauseBtn.innerHTML = '&#9654;';
+      playPauseBtn.title = 'Play';
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (bgAudio.paused) {
+        playAudio();
+      } else {
+        stopAudio();
+      }
+    });
+
+    prevSongBtn.addEventListener('click', () => {
+      const wasPlaying = !bgAudio.paused;
+      loadSong(currentSongIndex - 1, wasPlaying);
+    });
+
+    nextSongBtn.addEventListener('click', () => {
+      const wasPlaying = !bgAudio.paused;
+      loadSong(currentSongIndex + 1, wasPlaying);
+    });
+
+    bgAudio.addEventListener('ended', () => {
+      loadSong(currentSongIndex + 1, true);
+    });
+
+    loadSong(0, false);
+
+    // Mobile Center Heart Reveal: reveals main, expands all stacks, and starts background music
+    if (openHeartBtn) {
+      openHeartBtn.addEventListener('click', () => {
+        document.body.classList.add('memories-unlocked');
+
+        if (bgAudio.paused) {
+          playAudio();
+        }
+
+        document.querySelectorAll('.memory-stack').forEach(stack => {
+          const cards = stack.querySelectorAll('.memory-card');
+          if (cards.length > 1) {
+            stack.classList.add('expanded');
+            const badge = cards[0].querySelector('.stack-badge');
+            if (badge) {
+              badge.textContent = 'Hide older';
+            }
+          }
+        });
+      });
+    }
+
+    // Handle stack expanding/collapsing horizontally in-place with background dimming
     document.querySelectorAll('.memory-stack').forEach(stack => {
       const cards = stack.querySelectorAll('.memory-card');
       const topCard = cards[0];
@@ -842,13 +1516,25 @@ Uniform as our trust makes us one</p>
         topCard.addEventListener('click', (e) => {
           if (e.target.closest('.read-more-btn') || e.target.closest('.polaroid-wrapper')) return;
 
-          // Close other open stacks first
-          document.querySelectorAll('.memory-stack').forEach(s => {
-            if (s !== stack) s.classList.remove('expanded');
-          });
+          const isMobile = window.innerWidth <= 760;
+
+          if (!isMobile) {
+            document.querySelectorAll('.memory-stack').forEach(s => {
+              if (s !== stack) {
+                s.classList.remove('expanded');
+                const otherBadge = s.querySelector('.stack-badge');
+                const otherOlder = s.querySelectorAll('.memory-card').length - 1;
+                if (otherBadge && otherOlder > 0) {
+                  otherBadge.textContent = `+${otherOlder} more`;
+                }
+              }
+            });
+          }
 
           const isExpanded = stack.classList.toggle('expanded');
-          bgDim.classList.toggle('active', isExpanded);
+          if (!isMobile) {
+            bgDim.classList.toggle('active', isExpanded);
+          }
           badge.textContent = isExpanded ? 'Hide older' : `+${olderCount} more`;
         });
       } else if (badge) {
@@ -879,7 +1565,7 @@ Uniform as our trust makes us one</p>
       });
     });
 
-    // Lightbox Zoom Functionality for Photos (Stage 2 Click)
+    // Lightbox Zoom Functionality for Photos
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
@@ -887,7 +1573,7 @@ Uniform as our trust makes us one</p>
 
     document.querySelectorAll('.polaroid-wrapper').forEach(wrapper => {
       wrapper.addEventListener('click', (e) => {
-        e.stopPropagation(); // Prevent stack toggle
+        e.stopPropagation();
         const img = wrapper.querySelector('img');
         const caption = wrapper.getAttribute('data-caption');
 
