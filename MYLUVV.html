@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our memories &lt;3</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -109,7 +112,7 @@
     </svg>
   </header>
 
-  <!-- Fixed Background Song Container (Pops out from right edge in 1s) -->
+  <!-- Fixed Background Song Container -->
   <aside class="music-player-box" id="musicPlayerBox" aria-label="Background music player">
     <div class="music-disc" aria-hidden="true">
       <div class="music-eq">
@@ -123,9 +126,15 @@
       <span class="music-artist" id="songArtist">One Direction</span>
     </div>
     <div class="music-controls">
-      <button type="button" class="music-btn" id="prevSongBtn" aria-label="Previous song" title="Previous song">◀◀</button>
-      <button type="button" class="music-btn play-pause-btn" id="playPauseBtn" aria-label="Play or pause song" title="Play">▶</button>
-      <button type="button" class="music-btn" id="nextSongBtn" aria-label="Next song" title="Next song">▶▶</button>
+      <button type="button" class="music-btn" id="prevSongBtn" aria-label="Previous song" title="Previous song">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+      </button>
+      <button type="button" class="music-btn play-pause-btn" id="playPauseBtn" aria-label="Play or pause song" title="Play">
+        <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button type="button" class="music-btn" id="nextSongBtn" aria-label="Next song" title="Next song">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+      </button>
     </div>
     <audio id="bgAudio" preload="metadata"></audio>
   </aside>
@@ -149,10 +158,10 @@
   </section>
 
   <main>
-    <!-- Single Unified Showcase Container for OURS + Poems + Photos + Flying Hearts Background -->
+    <!-- Single Unified Showcase Container for OURS + Poems + Photos + Vector Hearts Background -->
     <section class="ours-showcase-container" aria-label="Our memories showcase">
       
-      <!-- Flying Hearts Background Layer -->
+      <!-- Clean Vector SVG Hearts Background Layer (No Emojis) -->
       <div class="flying-hearts-bg" id="flyingHeartsBg" aria-hidden="true"></div>
 
       <!-- Subtle Corner Botanical Accents -->
@@ -184,7 +193,7 @@
 
       <div class="memories-grid">
 
-        <!-- 1. POEMS STACK (Expands horizontally in-place on desktop) -->
+        <!-- 1. POEMS STACK -->
         <div class="memory-stack" id="stack-poems">
           <div class="memory-card poem-card">
             <div class="card-header-row">
@@ -294,7 +303,7 @@ Uniform as our trust makes us one</p>
           </div>
         </div>
 
-        <!-- 2. PICTURES STACK (Expands horizontally in-place on desktop) -->
+        <!-- 2. PICTURES STACK -->
         <div class="memory-stack photos-stack" id="stack-photos">
           
           <!-- 1st Photo (Most Recent) -->
@@ -355,10 +364,6 @@ Uniform as our trust makes us one</p>
 
         </div>
 
-        <!-- 3. LETTERS STACK -->
-
-        <!-- 4. NOTES STACK -->
-
       </div>
     </section>
   </main>
@@ -366,7 +371,7 @@ Uniform as our trust makes us one</p>
   <!-- LIGHTBOX ZOOM MODAL CONTAINER -->
   <div class="lightbox-overlay" id="lightbox">
     <div class="lightbox-content">
-      <button type="button" class="lightbox-close" id="lightboxClose">&times;</button>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
       <img id="lightboxImg" src="" alt="Full view">
       <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
@@ -376,28 +381,44 @@ Uniform as our trust makes us one</p>
     const bgDim = document.getElementById('bgDim');
     const openHeartBtn = document.getElementById('openHeartBtn');
 
-    // --- GENERATE GENTLE FLYING HEARTS INSIDE THE "OURS" SHOWCASE CONTAINER ---
+    // --- GENERATE CLEAN VECTOR SVG HEARTS (NO SYSTEM EMOJIS) ---
     const flyingHeartsBg = document.getElementById('flyingHeartsBg');
     if (flyingHeartsBg) {
-      const heartGlyphs = ['♥', '♡', '❤'];
-      const heartColors = [
-        'rgba(255, 255, 255, 0.75)',
-        'rgba(255, 206, 216, 0.85)',
-        'rgba(255, 244, 222, 0.8)'
+      const heartStyles = [
+        { fill: 'rgba(255, 255, 255, 0.38)', stroke: 'rgba(255, 255, 255, 0.65)', strokeWidth: '1.2' },
+        { fill: 'rgba(255, 206, 216, 0.36)', stroke: 'rgba(255, 255, 255, 0.5)', strokeWidth: '1' },
+        { fill: 'none', stroke: 'rgba(255, 255, 255, 0.58)', strokeWidth: '1.6' },
+        { fill: 'rgba(255, 244, 222, 0.34)', stroke: 'none', strokeWidth: '0' }
       ];
 
-      for (let i = 0; i < 18; i++) {
-        const heart = document.createElement('span');
-        heart.className = 'flying-heart';
-        heart.textContent = heartGlyphs[i % heartGlyphs.length];
-        heart.style.left = `${(i * 5.6 + (i % 3) * 2) % 96 + 2}%`;
-        heart.style.fontSize = `${14 + (i % 4) * 6}px`;
-        heart.style.color = heartColors[i % heartColors.length];
-        heart.style.setProperty('--dur', `${8 + (i % 5) * 2.2}s`);
-        heart.style.setProperty('--delay', `${-(i * 1.1)}s`);
-        heart.style.setProperty('--sway', `${(i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 8)}px`);
-        heart.style.setProperty('--max-op', `${0.32 + (i % 3) * 0.12}`);
-        flyingHeartsBg.appendChild(heart);
+      for (let i = 0; i < 16; i++) {
+        const wrapper = document.createElement('span');
+        wrapper.className = 'flying-heart';
+
+        const size = 14 + (i % 4) * 6;
+        const style = heartStyles[i % heartStyles.length];
+
+        wrapper.style.left = `${(i * 6.2 + (i % 3) * 2.5) % 94 + 3}%`;
+        wrapper.style.width = `${size}px`;
+        wrapper.style.height = `${size}px`;
+        wrapper.style.setProperty('--dur', `${10 + (i % 5) * 2.6}s`);
+        wrapper.style.setProperty('--delay', `${-(i * 1.4)}s`);
+        wrapper.style.setProperty('--sway', `${(i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 7)}px`);
+        wrapper.style.setProperty('--max-op', `${0.45 + (i % 3) * 0.14}`);
+
+        wrapper.innerHTML = `
+          <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="${style.fill}"
+              stroke="${style.stroke}"
+              stroke-width="${style.strokeWidth}"
+              stroke-linejoin="round"
+            />
+          </svg>
+        `;
+
+        flyingHeartsBg.appendChild(wrapper);
       }
     }
 
@@ -414,6 +435,9 @@ Uniform as our trust makes us one</p>
         src: 'misteryoso.mp3'
       }
     ];
+
+    const playSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const pauseSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
     let currentSongIndex = 0;
     const bgAudio = document.getElementById('bgAudio');
@@ -439,18 +463,18 @@ Uniform as our trust makes us one</p>
     function playAudio() {
       bgAudio.play().then(() => {
         musicPlayerBox.classList.add('is-playing');
-        playPauseBtn.innerHTML = '▮▮';
-        playPauseBtn.title = 'Stop / Pause';
+        playPauseBtn.innerHTML = pauseSvg;
+        playPauseBtn.title = 'Pause';
       }).catch(() => {
         musicPlayerBox.classList.remove('is-playing');
-        playPauseBtn.innerHTML = '▶';
+        playPauseBtn.innerHTML = playSvg;
       });
     }
 
     function stopAudio() {
       bgAudio.pause();
       musicPlayerBox.classList.remove('is-playing');
-      playPauseBtn.innerHTML = '▶';
+      playPauseBtn.innerHTML = playSvg;
       playPauseBtn.title = 'Play';
     }
 
@@ -478,7 +502,7 @@ Uniform as our trust makes us one</p>
 
     loadSong(0, false);
 
-    // Mobile Center Heart Reveal: reveals main, expands all stacks, and starts background music
+    // Mobile Center Heart Reveal
     if (openHeartBtn) {
       openHeartBtn.addEventListener('click', () => {
         document.body.classList.add('memories-unlocked');
