@@ -320,12 +320,23 @@ header .yu {
 }
 
     /* Corner Botanical Flourishes inside Showcase Container */
-    .corner-florals {
+.corner-florals {
   position: absolute;
   width: 110px;
   height: 110px;
   z-index: 1;
   pointer-events: none;
+}
+
+.corner-florals.top-left {
+  top: 6px;
+  left: 6px;
+}
+
+.corner-florals.bottom-right {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
 }
 
 .corner-florals::before {
