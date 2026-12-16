@@ -429,6 +429,16 @@ Uniform as our trust makes us one</p>
       hdr.insertAdjacentHTML('beforeend', `<div class="sylvanian-charm left">${bunny}</div><div class="sylvanian-charm right">${bear}</div>`);
     }
 
+    const showcase = document.querySelector('.ours-showcase-container');
+if (showcase) {
+  ['top-left', 'bottom-right'].forEach(pos => {
+    const box = document.createElement('div');
+    box.className = `corner-florals ${pos}`;
+    box.style.pointerEvents = 'none';
+    showcase.prepend(box);
+  });
+}
+
     // --- BACKGROUND MUSIC PLAYER ("Night Changes" + "Misteryoso") ---
     const playlist = [
       {
