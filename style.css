@@ -127,26 +127,46 @@
       overflow-x: hidden;
     }
 
-    header {
-      background: linear-gradient(45deg, #619DC6, #B26CFF, #FF6082);
-      position: fixed;
-      background-size: 400% 400%;
-      height: 76px;
-      width: 100%;
-      top: 0;
-      left: 0;
-      z-index: 100;
-      transition: 0.4s;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-top: 6px;
-      box-shadow: 0 4px 20px rgba(31, 38, 135, 0.12);
-      animation: headerPopOut 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-      opacity: 0;
-      will-change: transform, opacity;
-      overflow: hidden;
-    }
+   @keyframes yuShimmer {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 244, 222, 0.75)) drop-shadow(0 0 14px rgba(255, 158, 181, 0.6));
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 22px rgba(255, 96, 130, 0.85));
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+header {
+  background: linear-gradient(120deg, rgba(97, 157, 198, 0.88), rgba(178, 108, 255, 0.88), rgba(255, 96, 130, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 28px rgba(178, 108, 255, 0.25);
+  position: fixed;
+  background-size: 300% 300%;
+  height: 82px;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 6px 16px 0;
+  animation: headerPopOut 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards, gradientMove 12s ease infinite;
+  opacity: 0;
+  overflow: hidden;
+}
+
+header .yu {
+  background: linear-gradient(45deg, #FFF4DE, #FFDDDD, #FFCED8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: yuShimmer 3.2s ease-in-out infinite;
+}
 
     /* Animated Vine of Roses & Lilies in Header */
     .header-vine {
