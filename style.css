@@ -343,6 +343,36 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
     }
 
+.time-together-pill {
+  margin: 0 auto 28px auto;
+  padding: 12px 22px;
+  max-width: 380px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  text-align: center;
+  color: #ffffff;
+}
+
+.time-units {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.time-box span {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.time-box small {
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
     /* Mobile Center Heart Overlay (Hidden on Desktop) */
     .mobile-heart-screen {
       display: none;
