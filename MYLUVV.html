@@ -422,6 +422,13 @@ Uniform as our trust makes us one</p>
       }
     }
 
+       const hdr = document.querySelector('header');
+    if (hdr) {
+      const bunny = '<svg viewBox="0 0 60 66"><ellipse cx="22" cy="18" rx="5" ry="15" fill="#FFFDF9"/><ellipse cx="22" cy="18" rx="2.5" ry="11" fill="#FFCED8"/><ellipse cx="38" cy="18" rx="5" ry="15" fill="#FFFDF9"/><ellipse cx="38" cy="18" rx="2.5" ry="11" fill="#FFCED8"/><circle cx="30" cy="40" r="16" fill="#FFFDF9"/><circle cx="24" cy="39" r="2" fill="#4A3B5C"/><circle cx="36" cy="39" r="2" fill="#4A3B5C"/><ellipse cx="30" cy="43" rx="2.5" ry="1.8" fill="#FF9EB5"/><path d="M18 54 Q30 48 42 54 L45 66 L15 66 Z" fill="#FF9EB5"/></svg>';
+      const bear = '<svg viewBox="0 0 60 66"><circle cx="17" cy="24" r="6" fill="#E6C3A5"/><circle cx="43" cy="24" r="6" fill="#E6C3A5"/><circle cx="30" cy="38" r="16" fill="#E6C3A5"/><ellipse cx="30" cy="42" rx="6" ry="4.5" fill="#FFF4DE"/><circle cx="24" cy="36" r="2" fill="#4A3B5C"/><circle cx="36" cy="36" r="2" fill="#4A3B5C"/><circle cx="30" cy="41" r="2" fill="#5C4033"/><path d="M18 53 Q30 47 42 53 L45 66 L15 66 Z" fill="#B2D8F2"/></svg>';
+      hdr.insertAdjacentHTML('beforeend', `<div class="sylvanian-charm left">${bunny}</div><div class="sylvanian-charm right">${bear}</div>`);
+    }
+
     // --- BACKGROUND MUSIC PLAYER ("Night Changes" + "Misteryoso") ---
     const playlist = [
       {
